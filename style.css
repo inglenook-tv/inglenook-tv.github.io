@@ -58,15 +58,15 @@ kbd { display: inline-block; font-family: var(--body); font-weight: 700; font-si
 .top nav a:hover { color: var(--text); }
 @media (max-width: 760px) { .top nav a:not(.keep) { display: none; } }
 
-/* The arch is the second "n" of the wordmark, as on the box. */
-.wordmark { font-family: var(--wordmark); font-weight: 700; line-height: 1; letter-spacing: -.02em;
-  white-space: nowrap; color: var(--text); text-decoration: none; }
-.wordmark svg { height: 1.02ex; width: auto; vertical-align: baseline; margin: 0 .035em 0 .045em; }
-.top .wordmark { font-size: 30px; }
+/* The logo (arch + "inglenook" as outlines) is logo.svg, made by
+   tools/make-logo.py; only its height is set here. */
+.logo { display: block; width: auto; }
+a.logo { line-height: 0; }
+.top .logo img { height: 30px; width: auto; }
 
 /* ---- Hero ---- */
 .hero { padding-top: 72px; padding-bottom: 40px; }
-.hero .wordmark { font-size: clamp(52px, 11vw, 112px); display: inline-block; margin-bottom: 18px; }
+.hero .logo { height: clamp(44px, 9vw, 96px); margin-bottom: 26px; }
 .hero h1 { font-family: var(--wordmark); font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin: 0 0 16px;
   font-weight: 700; max-width: 22ch; }
 .hero .lede { font-size: 19px; color: var(--dim); max-width: 60ch; margin: 0 0 28px; }
@@ -125,7 +125,7 @@ figcaption { color: var(--dim); font-size: 15px; margin-top: 10px; }
     radial-gradient(60% 65% at 12% -10%, rgba(246, 185, 76, .18), transparent 70%),
     radial-gradient(45% 55% at 100% 110%, rgba(196, 110, 60, .11), transparent 70%),
     #17120e; }
-.screen .wordmark { position: absolute; left: 5.4cqw; top: 4.2cqw; font-size: 3.75cqw; }
+.screen .logo { position: absolute; left: 5.4cqw; top: 4.2cqw; height: 3.9cqw; }
 .screen .tiles { position: absolute; left: 5.4cqw; right: 5.4cqw; top: 13cqw;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.7cqw; }
 .screen .tile .c { height: 12.3cqw; border-radius: 1.35cqw; background: rgba(255, 236, 214, .06);
@@ -193,4 +193,4 @@ details > :last-child { padding-bottom: 16px; margin-bottom: 0; }
 
 footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--faint); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
-footer .wordmark { font-size: 26px; color: var(--dim); }
+footer .logo { height: 24px; opacity: .7; }
