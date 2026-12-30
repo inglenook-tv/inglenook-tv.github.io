@@ -54,28 +54,28 @@
 
       <div class="photos">
         <figure class="full">
-          <img src="img/home.jpg" alt="The home screen: two rows of numbered example cards, one with an amber ring around it" width="1600" height="900">
+          <a href="img/home.jpg"><img src="img/home.jpg" alt="The home screen: two rows of numbered example cards, one with an amber ring around it" width="1600" height="900"></a>
           <figcaption>The home screen. Pick a site and press OK.</figcaption>
         </figure>
         <figure>
-          <img src="img/internet.jpg" alt="Settings, Internet: connected to Wi-Fi, with a list of networks" width="1600" height="900" loading="lazy">
+          <a href="img/internet.jpg"><img src="img/internet.jpg" alt="Settings, Internet: connected to Wi-Fi, with a list of networks" width="1600" height="900" loading="lazy"></a>
           <figcaption>Settings, all within reach of the remote.</figcaption>
         </figure>
         <figure>
-          <img src="img/keyboard.jpg" alt="The on-screen keyboard, entering a Wi-Fi password" width="1600" height="900" loading="lazy">
+          <a href="img/keyboard.jpg"><img src="img/keyboard.jpg" alt="The on-screen keyboard, entering a Wi-Fi password" width="1600" height="900" loading="lazy"></a>
           <figcaption>Type your Wi-Fi password with the on-screen keyboard.</figcaption>
         </figure>
         <figure>
-          <img src="img/updates.jpg" alt="Settings, Updates: everything is up to date, with switches for automatic updates" width="1600" height="900" loading="lazy">
+          <a href="img/updates.jpg"><img src="img/updates.jpg" alt="Settings, Updates: everything is up to date, with switches for automatic updates" width="1600" height="900" loading="lazy"></a>
           <figcaption>You choose when updates are installed.</figcaption>
         </figure>
         <!-- Real photos: save the file in img/, then move its figure out of this comment.
         <figure>
-          <img src="img/living-room.jpg" alt="inglenook's home screen on a living-room TV" width="1600" height="900" loading="lazy">
+          <a href="img/living-room.jpg"><img src="img/living-room.jpg" alt="inglenook's home screen on a living-room TV" width="1600" height="900" loading="lazy"></a>
           <figcaption>In the living room.</figcaption>
         </figure>
         <figure>
-          <img src="img/box.jpg" alt="The Raspberry Pi 4 in its case next to the TV" width="1600" height="900" loading="lazy">
+          <a href="img/box.jpg"><img src="img/box.jpg" alt="The Raspberry Pi 4 in its case next to the TV" width="1600" height="900" loading="lazy"></a>
           <figcaption>The whole box: a Raspberry Pi 4 in a case.</figcaption>
         </figure>
         -->
@@ -273,5 +273,24 @@
   </div>
 </footer>
 
+<dialog id="viewer" aria-label="Screenshot">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script>
+  // Click a screenshot to see it large. On phones (and without JavaScript)
+  // the link opens the picture itself, which can be pinched to zoom.
+  const viewer = document.getElementById('viewer');
+  document.querySelectorAll('.photos a[href^="img/"]').forEach(a => a.addEventListener('click', e => {
+    if (innerWidth < 760 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const big = viewer.querySelector('img');
+    big.src = a.href;
+    big.alt = a.querySelector('img').alt;
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', () => viewer.close());
+</script>
 </body>
 </html>
