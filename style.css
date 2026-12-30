@@ -58,15 +58,15 @@ kbd { display: inline-block; font-family: var(--body); font-weight: 700; font-si
 .top nav a:hover { color: var(--text); }
 @media (max-width: 760px) { .top nav a:not(.keep) { display: none; } }
 
-/* The logo (arch + "inglenook" as outlines) is logo.svg, made by
-   tools/make-logo.py; only its height is set here. */
+/* The logo is logo.svg, made by tools/make-logo.py: "inglenook" as
+   outlines, its second "n" the lamp-lit arch. Only its height is set here. */
 .logo { display: block; width: auto; }
 a.logo { line-height: 0; }
 .top .logo img { height: 30px; width: auto; }
 
 /* ---- Hero ---- */
 .hero { padding-top: 72px; padding-bottom: 40px; }
-.hero .logo { height: clamp(44px, 9vw, 96px); margin-bottom: 26px; }
+.hero .logo { height: clamp(52px, 11vw, 112px); margin-bottom: 24px; }
 .hero h1 { font-family: var(--wordmark); font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin: 0 0 16px;
   font-weight: 700; max-width: 22ch; }
 .hero .lede { font-size: 19px; color: var(--dim); max-width: 60ch; margin: 0 0 28px; }
