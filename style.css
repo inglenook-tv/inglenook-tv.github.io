@@ -97,15 +97,12 @@ p { margin: 0 0 1em; }
   background: rgba(0, 0, 0, .7); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
 figcaption { color: var(--dim); font-size: 15px; margin-top: 10px; }
 
-/* ---- Tables ---- */
-h2 + .table-wrap { margin-top: 24px; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
-th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 700;
-  background: var(--surface); }
-tr:last-child td { border-bottom: 0; }
-td.muted { color: var(--dim); }
+/* ---- Pills ---- */
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+  white-space: nowrap; }
+.pill.ok { background: rgba(143, 214, 148, .15); color: var(--ok); }
+.pill.maybe { background: rgba(246, 199, 107, .15); color: var(--warn); }
+.pill.no { background: rgba(255, 143, 122, .14); color: var(--no); }
 #help { margin: 40px 0 14px; scroll-margin-top: 84px; }
 section[id] { scroll-margin-top: 60px; }
 
@@ -113,8 +110,9 @@ section[id] { scroll-margin-top: 60px; }
 .controls { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
 @media (max-width: 700px) { .controls { grid-template-columns: 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.keys { min-width: 0; }
-.keys td { padding: 12px 0; color: var(--dim); }
+.keys { border-collapse: collapse; width: 100%; font-size: 15px; }
+.keys tr:last-child td { border-bottom: 0; }
+.keys td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 12px 0; color: var(--dim); }
 .keys td:first-child { width: 112px; padding-right: 14px; color: var(--text); }
 .card .fine { color: var(--faint); font-size: 14px; margin: 10px 0 0; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
@@ -124,12 +122,32 @@ section[id] { scroll-margin-top: 60px; }
 .pill.no { background: rgba(255, 143, 122, .14); color: var(--no); }
 
 /* ---- Setup steps ---- */
+/* The device picker: anything with data-for shows only for those devices. */
+#setup:has(#d-pi:checked) [data-for]:not([data-for~="pi"]),
+#setup:has(#d-pc:checked) [data-for]:not([data-for~="pc"]),
+#setup:has(#d-board:checked) [data-for]:not([data-for~="board"]) { display: none; }
+.picker { border: 0; padding: 0; margin: 20px 0 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.picker legend { padding: 0; margin-bottom: 12px; color: var(--dim); }
+.picker label { position: relative; cursor: pointer; }
+.picker input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.picker span { display: block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--dim); font-size: 15px; font-weight: 700; }
+.picker label:hover span { color: var(--text); background: var(--surface-2); }
+.picker input:checked + span { background: var(--amber); border-color: transparent; color: var(--amber-ink); }
+.picker input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 3px; }
+.device { color: var(--dim); margin: 0 0 18px; }
+.device .pill { margin-right: 6px; }
 ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
 ol.steps > li { counter-increment: s; position: relative; padding: 20px 22px 20px 70px; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius); }
 ol.steps > li::before { content: counter(s); position: absolute; left: 22px; top: 20px; width: 32px; height: 32px;
   border-radius: 50%; background: var(--amber); color: var(--amber-ink); font-weight: 700; display: grid; place-items: center; }
 ol.steps p { color: var(--dim); }
+ol.steps ul { list-style: disc; margin: 0; padding-left: 20px; color: var(--dim); }
+ol.steps ul li { margin: 4px 0; }
+ol.steps ul ul { list-style: circle; }
+ol.steps ul li::marker { color: var(--amber); }
+ol.steps code { color: var(--text); }
 ol.steps > li > :last-child { margin-bottom: 0; }
 @media (max-width: 500px) { ol.steps > li { padding: 62px 18px 18px; } ol.steps > li::before { left: 18px; top: 18px; } }
 

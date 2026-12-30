@@ -14,8 +14,6 @@
     in the Screenshots section.
   - Source links point at github.com/inglenook-tv/inglenook (releases
     under /releases).
-  - "Set it up" says the image isn't out yet and points to the README. When
-    the first image is released, drop that paragraph and the "will".
 -->
 </head>
 <body>
@@ -26,7 +24,6 @@
     <a class="logo" href="#"><img src="logo.svg" alt="inglenook home" width="142" height="30"></a>
     <nav aria-label="Sections">
       <a href="#screens">Screenshots</a>
-      <a href="#hardware">Supported devices</a>
       <a class="keep" href="#setup">Set it up</a>
       <a class="keep" href="#use">Use it</a>
     </nav>
@@ -83,61 +80,59 @@
     </div>
   </section>
 
-  <!-- ===================================================== Supported devices -->
-  <section id="hardware">
-    <div class="wrap">
-      <h2>Supported devices</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Device</th><th>Status</th><th>Notes</th></tr></thead>
-          <tbody>
-            <tr><td>Raspberry Pi 4 (2 GB+)</td><td><span class="pill ok">Tested</span></td><td class="muted">The reference box.</td></tr>
-            <tr><td>Raspberry Pi 400, Compute Module 4</td><td><span class="pill ok">Should work</span></td><td class="muted">Same chip as the Pi 4. A CM4 needs a carrier board with HDMI and CEC.</td></tr>
-            <tr><td>Raspberry Pi 5</td><td><span class="pill maybe">Likely, untested</span></td><td class="muted">Faster overall, but it has no H.264 video decoder, so that work falls to the CPU. The display and sound settings probably need small changes.</td></tr>
-            <tr><td>Raspberry Pi 4 (1 GB), Pi 3, Zero 2 W</td><td><span class="pill no">Not recommended</span></td><td class="muted">Too little memory for modern Firefox with ad blocking.</td></tr>
-            <tr><td>Intel / AMD mini PCs</td><td><span class="pill maybe">Needs work</span></td><td class="muted">A good fit apart from the remote: almost no PC has HDMI-CEC. Use a USB-CEC adapter, a USB IR receiver or an air mouse instead. Install on Debian 13 rather than from the Pi image.</td></tr>
-            <tr><td>Other ARM boards (Rock, Orange Pi, …)</td><td><span class="pill maybe">Experimental</span></td><td class="muted">Depends on each board's GPU, video and CEC drivers. Try it if you're comfortable with Linux.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================================================== Set it up -->
   <section id="setup">
     <div class="wrap">
       <h2>Set it up</h2>
-      <p class="intro"><b>The ready-made image isn't out yet.</b> Until it is, installing means
-        setting up Raspberry Pi OS yourself and copying inglenook over with SSH. The
-        <a href="https://github.com/inglenook-tv/inglenook#install-today">README has the steps</a>.</p>
-      <p class="intro">With the image it will go like this, and everything after the first step
-        happens on the TV:</p>
+      <fieldset class="picker">
+        <legend>What are you setting up?</legend>
+        <label><input type="radio" name="device" id="d-pi" checked><span>Raspberry Pi 4 or 5</span></label>
+        <label><input type="radio" name="device" id="d-pc"><span>PC</span></label>
+        <label><input type="radio" name="device" id="d-board"><span>Other boards</span></label>
+      </fieldset>
+      <p class="device" data-for="pi"><span class="pill ok">Supported</span> <span>Tested on the Pi 4. The Pi 400
+        and Compute Module 4 should work too, and the Pi 5 is untested. You need at least 2 GB of memory.</span></p>
+      <p class="device" data-for="pc"><span class="pill maybe">Planned</span> <span>PCs aren't supported yet, but
+        they will be.</span></p>
+      <p class="device" data-for="board"><span class="pill no">Not supported</span> <span>There are no plans for
+        other boards right now.</span></p>
 
-      <ol class="steps">
+      <ol class="steps" data-for="pi">
         <li>
-          <h3>Write the card</h3>
-          <p>Download the latest inglenook image from the <a href="https://github.com/inglenook-tv/inglenook/releases">releases page</a>
-            and write it to the microSD card with
-            <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>
-            (<code>Choose OS › Use custom</code>). You can skip Imager's customisation screen, because
-            inglenook asks for Wi-Fi on the TV.</p>
+          <h3>Download inglenook</h3>
+          <p>Get the file ending in <code>.img.xz</code> from the latest release.</p>
+          <p><a class="btn primary" href="https://github.com/inglenook-tv/inglenook/releases/latest">Download</a></p>
+        </li>
+        <li>
+          <h3>Write it to a microSD card</h3>
+          <ul>
+            <li>Open <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>.</li>
+            <li>For the operating system, choose <code>Use custom</code> and pick the file.</li>
+            <li>Skip the customisation settings.</li>
+          </ul>
         </li>
         <li>
           <h3>Plug it in</h3>
-          <p>Put the card in the Pi, connect it to the TV (the HDMI port next to the power socket)
-            and plug in the power. Make sure HDMI-CEC is on in the TV's settings. The first start
-            takes a minute or two.</p>
+          <ul>
+            <li>Put the card in the Pi.</li>
+            <li>Connect the TV to the right HDMI port:
+              <ul>
+                <li>Pi 4 and Pi 5: next to the power socket</li>
+                <li>Pi 400: next to the microSD slot</li>
+                <li>Compute Module 4: <code>HDMI0</code> on the carrier board</li>
+              </ul>
+            </li>
+            <li>Plug in the power. The first start takes a minute or two.</li>
+          </ul>
         </li>
         <li>
-          <h3>Join your network</h3>
-          <p>With no network, inglenook opens on the Wi-Fi page. Choose your country, pick your network and type the password
-            on the on-screen keyboard with the remote. A network cable works too, and it is used
-            automatically.</p>
+          <h3>Go online</h3>
+          <p>Choose your country and Wi-Fi network on the TV, or plug in a network cable.</p>
         </li>
         <li>
           <h3>Watch</h3>
-          <p>The home screen appears. Choose a card with the arrows and press OK. If the remote does
-            nothing, see <a href="#help">Troubleshooting</a>.</p>
+          <p>Pick a site and press <code>OK</code>. Remote not working? See
+            <a href="#help">Troubleshooting</a>.</p>
         </li>
       </ol>
     </div>
