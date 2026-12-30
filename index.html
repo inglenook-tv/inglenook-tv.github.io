@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inglenook: a TV box for the websites you choose</title>
+<meta name="description" content="inglenook turns a Raspberry Pi 4 into a TV box: a home screen of website cards, driven by your TV remote over HDMI-CEC, with a fresh browser session for every visit.">
+<meta name="theme-color" content="#17120e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!--
+  Editing notes (remove before publishing if you like):
+  - Photos: drop files into img/ with the names shown in each placeholder
+    (see img/README.md). A placeholder disappears once its file exists.
+  - Source links point at github.com/inglenook-tv/inglenook (releases
+    under /releases). The "Set it up" steps are provisional until the image
+    exists.
+  - The "Set it up" section describes the planned flow (a ready-made image
+    for Raspberry Pi Imager). Today boxes are installed with
+    tools/deploy-box.sh over SSH.
+-->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="inglenook-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ee8a3a"/></linearGradient>
+    <symbol id="arch" viewBox="8 6 48 54"><path fill-rule="evenodd" d="M8 60V30a24 24 0 0 1 48 0v30zM21 60V33a11 11 0 0 1 22 0v27z" fill="url(#inglenook-g)"/><circle cx="32" cy="45" r="4.5" fill="#f6b94c"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#" aria-label="inglenook home">ingle<svg viewBox="8 6 48 54" aria-hidden="true"><use href="#arch"/></svg>ook</a>
+    <nav aria-label="Sections">
+      <a href="#features">What it does</a>
+      <a href="#photos">Photos</a>
+      <a href="#how">How it works</a>
+      <a href="#hardware">Hardware</a>
+      <a class="keep" href="#setup">Set it up</a>
+      <a class="keep" href="https://github.com/inglenook-tv/inglenook">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <span class="wordmark" role="img" aria-label="inglenook">ingle<svg viewBox="8 6 48 54" aria-hidden="true"><use href="#arch"/></svg>ook</span>
+    <h1>A TV box for the websites you choose.</h1>
+    <p class="lede">inglenook turns a Raspberry Pi 4 into a small, quiet TV box. It starts straight into a
+      home screen of website cards that you drive with the remote you already have. Every visit
+      starts with an empty browser, ads are blocked, and nothing on the box talks to a cloud
+      service or needs an account.</p>
+    <div class="cta">
+      <a class="btn primary" href="#setup">Set one up</a>
+      <a class="btn" href="#photos">See it on a TV</a>
+      <a class="btn" href="https://github.com/inglenook-tv/inglenook">Source code</a>
+    </div>
+    <p class="status"><span aria-hidden="true">●</span><span><b>Early days.</b> inglenook runs every day on a
+      Raspberry Pi 4 in one living room. The ready-to-flash image and public releases are still
+      being put together, so expect rough edges. Other hardware is covered under
+      <a href="#hardware">Hardware</a>.</span></p>
+  </div>
+
+  <!-- ===================================================== What it does -->
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="intro">inglenook is made for people who just want to sit down and watch. Anyone who can
+        use a TV remote can use it, and there are no logins, profiles or app stores to deal with.</p>
+      <div class="grid three">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M12 14v.01M12 17v.01"/></svg></div>
+          <h3>Your TV remote</h3>
+          <p>The box talks to the TV over HDMI-CEC, so the TV's own remote drives it. Arrows, OK and
+            Back are enough for everything, and Play, Pause and Home work too if your TV passes them on.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Cards for your sites</h3>
+          <p>The home screen shows a card for each website you list. Pick one, press OK and the site
+            opens full screen. A focus ring moves between links and buttons as you press the arrows.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+          <h3>A fresh start every time</h3>
+          <p>Going back to the home screen wipes cookies, cache, history and site storage. Nothing
+            from one visit carries over to the next.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Ads blocked</h3>
+          <p>Firefox comes with uBlock Origin built in. inglenook also stops muted background videos and
+            heavy effects that make sites slow on a small computer.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+          <h3>Settings on the TV</h3>
+          <p>Wi-Fi with an on-screen keyboard, wired network, sound test, remote check, updates,
+            restart and power off are all reachable with the remote. You never need a keyboard or a
+            terminal.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+          <h3>Updates you control</h3>
+          <p>Releases are signed. A box checks once a day, and nothing installs unless you allow it.
+            If a new version fails to start, the box goes back to the previous one by itself. Forks
+            can publish their own updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Photos -->
+  <section id="photos">
+    <div class="wrap">
+      <h2>On a real TV</h2>
+      <p class="intro">This is a working box in a living room, with no staging.</p>
+
+      <div class="photos">
+        <!-- Each figure shows its photo once img/<name> exists. Change the captions to match. -->
+        <figure class="full">
+          <div class="shot"><img src="img/living-room.jpg" alt="inglenook's home screen on a living-room TV" loading="lazy"><div class="ph">Photo: the box's home screen on the TV, from the sofa<code>img/living-room.jpg</code></div></div>
+          <figcaption>The home screen, seen from the sofa.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="img/box.jpg" alt="The Raspberry Pi 4 in its case next to the TV" loading="lazy"><div class="ph">Photo: the Pi in its case<code>img/box.jpg</code></div></div>
+          <figcaption>The whole box: a Raspberry Pi 4 in a case with a fan.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="img/remote.jpg" alt="A hand holding the TV's own remote" loading="lazy"><div class="ph">Photo: the TV's own remote in hand<code>img/remote.jpg</code></div></div>
+          <figcaption>The only remote you need is the one that came with the TV.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="img/settings.jpg" alt="inglenook's Wi-Fi settings on the TV" loading="lazy"><div class="ph">Photo: Settings › Internet on the TV<code>img/settings.jpg</code></div></div>
+          <figcaption>Settings: join Wi-Fi with the on-screen keyboard.</figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="shot"><img src="img/website.jpg" alt="A website open on inglenook with the amber focus ring on a link" loading="lazy"><div class="ph">Photo: a site open, amber focus ring on a button<code>img/website.jpg</code></div></div>
+          <figcaption>On a website the amber ring jumps to the nearest link or button. Press OK to click it.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="img/updates.jpg" alt="inglenook's Updates screen" loading="lazy"><div class="ph">Photo: Settings › Updates<code>img/updates.jpg</code></div></div>
+          <figcaption>Updates: install, skip, or go back to an earlier version.</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:48px">What the home screen looks like</h3>
+      <p class="intro" style="margin-bottom:20px">A drawing of the real layout, with example cards.</p>
+      <div class="tv" aria-label="Drawing of inglenook's home screen: four website cards, the second one focused">
+        <div class="screen">
+          <span class="wordmark" aria-hidden="true">ingle<svg viewBox="8 6 48 54"><use href="#arch"/></svg>ook</span>
+          <div class="tiles" aria-hidden="true">
+            <div class="tile"><div class="c" style="background:#26303a">A</div><div class="l">Archive films</div></div>
+            <div class="tile on"><div class="c" style="background:#1f2a24">N</div><div class="l">Space videos</div></div>
+            <div class="tile"><div class="c" style="background:#3a2626">L</div><div class="l">Local news</div></div>
+            <div class="tile"><div class="c" style="background:#2e2a1d">K</div><div class="l">Kids' shows</div></div>
+          </div>
+          <div class="hint" aria-hidden="true"><span><kbd>◀ ▶ ▲ ▼</kbd> Choose</span><span><kbd>OK</kbd> Open</span><span><kbd>Back</kbd> Settings</span></div>
+        </div>
+      </div>
+      <p class="mock-note">Back on the home screen opens Settings, and Back again comes home.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== How it works -->
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">inglenook is plain Linux with a few small pieces on top. Nothing on the box listens
+        on your network. Updates are fetched by the box, so nobody can reach in.</p>
+
+      <div class="flow">
+        <div class="step"><b>TV remote</b>You press a button and the TV passes it on over HDMI-CEC.</div>
+        <div class="step"><b>Linux kernel</b>CEC keys turn into ordinary key presses (OK becomes Enter, Back becomes Escape).</div>
+        <div class="step"><b>Firefox kiosk</b>Firefox runs full screen in the sway compositor, with uBlock Origin and inglenook's remote extension.</div>
+        <div class="step"><b>Home screen &amp; Settings</b>Local pages served by the inglenook agent on 127.0.0.1, backed by NetworkManager and systemd.</div>
+      </div>
+
+      <dl class="parts">
+        <dt>The remote extension</dt>
+        <dd>Moves the focus ring with the arrow keys, clicks with OK, and maps Back to "back a page"
+          (or home when there is nowhere to go back to). It also applies per-site fixes and wipes all
+          browsing data when you return home. Sites that have their own TV mode can take the keys
+          themselves.</dd>
+        <dt>The agent</dt>
+        <dd>A small Python service that serves the home screen and the Settings API. It only answers
+          on localhost and only to inglenook's own pages. Every system change it can make is allowed
+          individually by polkit.</dd>
+        <dt>The updater</dt>
+        <dd>Installs each version side by side and switches over. It waits for the home screen to
+          report in and rolls back if it doesn't. A release is a signed <code>latest.json</code>
+          plus a tarball that can sit on any static HTTPS host.</dd>
+        <dt>The base system</dt>
+        <dd>Raspberry Pi OS Lite (64-bit, Debian 13 "Trixie"), with security updates through
+          <code>unattended-upgrades</code> if you switch them on.</dd>
+      </dl>
+
+      <h3 style="margin-top:40px">Remote buttons</h3>
+      <p class="intro" style="margin-bottom:16px">Every TV remote has these buttons. Some TVs don't
+        pass on the media keys, so nothing depends on them.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Button</th><th>On the home screen</th><th>On a website</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>◀ ▶ ▲ ▼</kbd></td><td class="muted">Move between cards</td><td class="muted">Move the ring to the nearest link or button, scrolling as needed</td></tr>
+            <tr><td><kbd>OK</kbd></td><td class="muted">Open the site</td><td class="muted">Click; play/pause on a full-screen video</td></tr>
+            <tr><td><kbd>Back</kbd></td><td class="muted">Open Settings</td><td class="muted">Leave full screen, go back a page, or go home. Hold it to go home at once.</td></tr>
+            <tr><td><kbd>Home</kbd></td><td class="muted">–</td><td class="muted">Home, with a fresh session</td></tr>
+            <tr><td><kbd>▶❚❚</kbd> <kbd>◀◀</kbd> <kbd>▶▶</kbd></td><td class="muted">–</td><td class="muted">Play/pause, skip back or forward 10 s</td></tr>
+            <tr><td>Volume, power</td><td class="muted" colspan="2">Stay with the TV</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Hardware -->
+  <section id="hardware">
+    <div class="wrap">
+      <h2>Hardware</h2>
+      <p class="intro">inglenook is built and tested on a Raspberry Pi 4. Most of it is ordinary Debian
+        software, so it should run elsewhere. The parts that are specific to the Pi are listed
+        below.</p>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>What you need</h3>
+          <ul class="ticks">
+            <li>Raspberry Pi 4 Model B with 2 GB or more (4 GB recommended)</li>
+            <li>Official 5.1 V / 3 A USB-C power supply (a weak supply causes stutters)</li>
+            <li>A case with a heatsink or fan (the Pi throttles at about 80 °C)</li>
+            <li>microSD card, 16 GB or more</li>
+            <li>Micro-HDMI to HDMI cable</li>
+            <li>A TV with HDMI-CEC switched on. Brands call it Anynet+, Bravia Sync, SimpLink, etc.</li>
+            <li>Ethernet or 5 GHz Wi-Fi for smooth HD video</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What it won't do</h3>
+          <ul class="ticks no">
+            <li>Netflix, Disney+, Prime Video and other DRM services. Open hardware doesn't get the
+              Widevine level they require. A cheap streaming stick on another HDMI input covers
+              those.</li>
+            <li>Logins. Every visit starts empty on purpose.</li>
+            <li>4K. inglenook targets 1080p.</li>
+            <li>Every site perfectly. Pages built only for a mouse can be clumsy. Per-site rules fix
+              the worst cases.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:40px">Other devices</h3>
+      <p class="intro" style="margin-bottom:16px">Rough guide. Only the Pi 4 has actually been tested.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Device</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Raspberry Pi 4 (2 GB+)</td><td><span class="pill ok">Tested</span></td><td class="muted">The reference box.</td></tr>
+            <tr><td>Raspberry Pi 400, Compute Module 4</td><td><span class="pill ok">Should work</span></td><td class="muted">Same chip as the Pi 4. A CM4 needs a carrier board with HDMI and CEC.</td></tr>
+            <tr><td>Raspberry Pi 5</td><td><span class="pill maybe">Likely, untested</span></td><td class="muted">Faster overall, but it has no H.264 video decoder, so that work falls to the CPU. The display and sound settings probably need small changes.</td></tr>
+            <tr><td>Raspberry Pi 4 (1 GB), Pi 3, Zero 2 W</td><td><span class="pill no">Not recommended</span></td><td class="muted">Too little memory for modern Firefox with ad blocking.</td></tr>
+            <tr><td>Intel / AMD mini PCs</td><td><span class="pill maybe">Needs work</span></td><td class="muted">A good fit apart from the remote: almost no PC has HDMI-CEC. Use a USB-CEC adapter, a USB IR receiver or an air mouse instead. Install on Debian 13 rather than from the Pi image.</td></tr>
+            <tr><td>Other ARM boards (Rock, Orange Pi, …)</td><td><span class="pill maybe">Experimental</span></td><td class="muted">Depends on each board's GPU, video and CEC drivers. Try it if you're comfortable with Linux.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Set it up -->
+  <section id="setup">
+    <div class="wrap">
+      <h2>Set it up</h2>
+      <p class="intro">From an empty microSD card to watching takes about ten minutes. Everything
+        after the first step happens on the TV.</p>
+
+      <!-- TODO: finalise once the image build and release hosting are decided.
+           Today: Raspberry Pi OS Lite + cloud-init, then tools/deploy-box.sh. -->
+      <ol class="steps">
+        <li>
+          <h3>Write the card</h3>
+          <p>Download the latest inglenook image from the <a href="https://github.com/inglenook-tv/inglenook/releases">releases page</a>
+            and write it to the microSD card with
+            <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>
+            (<em>Choose OS › Use custom</em>). You can skip Imager's customisation screen, because
+            inglenook asks for Wi-Fi on the TV.</p>
+        </li>
+        <li>
+          <h3>Plug it in</h3>
+          <p>Put the card in the Pi, connect it to the TV (the HDMI port next to the power socket)
+            and plug in the power. Make sure HDMI-CEC is on in the TV's settings. The first start
+            takes a minute or two.</p>
+        </li>
+        <li>
+          <h3>Join your network</h3>
+          <p>With no network, inglenook opens on the Wi-Fi page. Pick your network and type the password
+            on the on-screen keyboard with the remote. A network cable works too, and it is used
+            automatically.</p>
+        </li>
+        <li>
+          <h3>Watch</h3>
+          <p>The home screen appears. If the remote does nothing, open
+            <em>Settings › TV remote › Reconnect to TV</em> with a USB keyboard, or switch the TV's
+            input away and back.</p>
+        </li>
+      </ol>
+
+      <h3 style="margin-top:48px">Choose your own sites</h3>
+      <p class="intro" style="margin-bottom:16px">The cards come from <code>sites.json</code>. Each card
+        has a name, a link, a colour, an optional icon and optional rules for sites that need a
+        little help.</p>
+<pre><code>{
+  "sites": [
+    {
+      "name": "Archive films",
+      "url": "https://archive.org/details/feature_films",
+      "color": "#26303a",
+      "logo": "icons/archive.png"
+    },
+    {
+      "name": "Space videos",
+      "url": "https://plus.nasa.gov/",
+      "color": "#1f2a24",
+      "rules": {
+        "focus": "a.play",
+        "hide": [".cookie-banner"],
+        "zoom": 1.25
+      }
+    }
+  ]
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>focus</code></td><td class="muted">Where the ring starts on the site (CSS selector)</td></tr>
+            <tr><td><code>hide</code>, <code>css</code></td><td class="muted">Hide pop-ups or slow effects, or add any CSS</td></tr>
+            <tr><td><code>autoClick</code></td><td class="muted">Click something once when the site opens (a "Watch now" button, a consent dialog)</td></tr>
+            <tr><td><code>zoom</code></td><td class="muted">Make a site bigger for viewing from the sofa</td></tr>
+            <tr><td><code>hosts</code></td><td class="muted">Other domains that belong to the same site</td></tr>
+            <tr><td><code>siteRemote</code></td><td class="muted">The site has its own TV-remote navigation, so let it handle the keys</td></tr>
+            <tr><td><code>allowBackgroundVideo</code></td><td class="muted">Let muted videos autoplay (normally stopped to save power)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">To give your boxes your own list, fork the project, edit <code>sites.json</code>
+        and publish a release with <code>tools/make-release.py</code> to any static web host. Then
+        point the boxes at it in <em>Settings › Updates › More options › Update source</em>. A box
+        only trusts releases signed with the key you approve there.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Why websites and not apps?</summary>
+        <p>Lots of good TV is on the open web. A browser you control, with an ad blocker and a clean
+          slate on every visit, is simpler than managing app stores and accounts on a smart TV.</p>
+      </details>
+      <details>
+        <summary>Why Firefox?</summary>
+        <p>It runs the full uBlock Origin, plays video on the Pi's GPU, and accepts a local
+          extension for the remote. WPE WebKit was tried first and was dropped for slow ad blocking.</p>
+      </details>
+      <details>
+        <summary>Does it phone home?</summary>
+        <p>No. The box only connects to the sites you open, to your update source when it checks for
+          updates, and to the OS's package mirrors. There's no telemetry and no account.</p>
+      </details>
+      <details>
+        <summary>Can I still get to a terminal?</summary>
+        <p>The box has no SSH by default. For a test box you can add an SSH key when you write the
+          card. A USB keyboard works on the TV at all times.</p>
+      </details>
+      <details>
+        <summary>How do I help?</summary>
+        <p>Try it on your hardware and report what works, especially a Pi 5 or a mini PC with a CEC
+          adapter. Site rules for sites you use are welcome too. Issues and pull requests go to the
+          <a href="https://github.com/inglenook-tv/inglenook">repository</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark">ingle<svg viewBox="8 6 48 54" aria-hidden="true"><use href="#arch"/></svg>ook</span>
+    <span><a href="https://inglenook.tv">inglenook.tv</a> · MIT licensed · built on Raspberry Pi OS, Firefox, sway and uBlock Origin · <a href="https://github.com/inglenook-tv/inglenook">source</a></span>
+  </div>
+</footer>
+
+<script>
+  // Show a photo once its file exists; keep the placeholder otherwise.
+  document.querySelectorAll('.shot img').forEach(img => {
+    const done = () => img.parentElement.classList.add('has-img');
+    const fail = () => img.remove();
+    if (img.complete) { img.naturalWidth ? done() : fail(); }
+    else { img.addEventListener('load', done); img.addEventListener('error', fail); }
+  });
+</script>
+</body>
+</html>
