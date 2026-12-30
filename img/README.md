@@ -1,16 +1,19 @@
-# Photos for the inglenook site
+# Pictures for the inglenook site
 
-Drop pictures here with these names; each one replaces its placeholder on
-the page (no HTML edits needed). JPEG, about 1600 px wide, under ~400 KB.
-Strip location data first: `exiftool -all= *.jpg`.
+JPEG, 16:9, 1600 x 900, under ~400 KB. Captions live in `../index.html`.
 
-| File | Shape | What |
-|---|---|---|
-| `living-room.jpg` | 16:9 | Home screen on the TV, from the sofa |
-| `box.jpg` | 4:3 | The Pi in its case |
-| `remote.jpg` | 4:3 | The TV's own remote in hand |
-| `settings.jpg` | 4:3 | Settings > Internet (no real SSID/IP visible) |
-| `website.jpg` | 16:9 | A site open with the amber focus ring |
-| `updates.jpg` | 4:3 | Settings > Updates |
+| File | What |
+|---|---|
+| `home.jpg` | Home screen, with example cards |
+| `internet.jpg` | Settings > Internet |
+| `keyboard.jpg` | On-screen keyboard |
+| `updates.jpg` | Settings > Updates |
+| `living-room.jpg` | Photo, not added yet: home screen on the TV |
+| `box.jpg` | Photo, not added yet: the Pi in its case |
 
-Captions live in `../index.html` next to each file name.
+The screenshots are the real interface from `site/`, run in Firefox at 1920 x 1080
+with made-up sites, networks and addresses.
+
+To add a photo: strip its location data (`exiftool -all= *.jpg`), check that no
+network name or other personal detail shows, save it here, and take its figure
+out of the comment in `../index.html`.
