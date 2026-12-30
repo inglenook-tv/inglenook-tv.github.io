@@ -28,7 +28,7 @@
       <a href="#screens">Screenshots</a>
       <a href="#hardware">Supported devices</a>
       <a class="keep" href="#setup">Set it up</a>
-      <a class="keep" href="#use">Using it</a>
+      <a class="keep" href="#use">Use it</a>
     </nav>
   </div>
 </header>
@@ -119,7 +119,7 @@
           <p>Download the latest inglenook image from the <a href="https://github.com/inglenook-tv/inglenook/releases">releases page</a>
             and write it to the microSD card with
             <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>
-            (<em>Choose OS › Use custom</em>). You can skip Imager's customisation screen, because
+            (<code>Choose OS › Use custom</code>). You can skip Imager's customisation screen, because
             inglenook asks for Wi-Fi on the TV.</p>
         </li>
         <li>
@@ -137,75 +137,103 @@
         <li>
           <h3>Watch</h3>
           <p>The home screen appears. Choose a card with the arrows and press OK. If the remote does
-            nothing, see <a href="#help">If something isn't working</a>.</p>
+            nothing, see <a href="#help">Troubleshooting</a>.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- ===================================================== Using it -->
+  <!-- ===================================================== Use it -->
   <section id="use">
     <div class="wrap">
-      <h2>Using it</h2>
-      <p class="intro">On a website, an amber ring shows what you're about to press. Move it with the
-        arrows and press OK to click.</p>
-      <div class="table-wrap">
-        <table class="keys">
-          <thead><tr><th>Button</th><th>On the home screen</th><th>On a website</th></tr></thead>
-          <tbody>
-            <tr><td><kbd>◀ ▶ ▲ ▼</kbd></td><td class="muted">Choose a card</td><td class="muted">Move the ring, scrolling as needed. In a full-screen video, ◀ and ▶ skip 10 seconds.</td></tr>
-            <tr><td><kbd>OK</kbd></td><td class="muted">Open the site</td><td class="muted">Click. In a full-screen video, play or pause.</td></tr>
-            <tr><td><kbd>Back</kbd></td><td class="muted">Open Settings</td><td class="muted">Leave full screen, or go back a page. Hold it for a second, then let go, to go home.</td></tr>
-            <tr><td><kbd>Home</kbd></td><td class="muted">–</td><td class="muted">Go home</td></tr>
-            <tr><td><kbd>▶❚❚</kbd> <kbd>◀◀</kbd> <kbd>▶▶</kbd></td><td class="muted">–</td><td class="muted">Play or pause, skip back or forward 10 seconds</td></tr>
-            <tr><td>Volume, power</td><td class="muted" colspan="2">Control the TV, as usual</td></tr>
-          </tbody>
-        </table>
+      <h2>Use it</h2>
+      <div class="controls">
+        <div class="card">
+          <h3>Keyboard and mouse</h3>
+          <table class="keys">
+            <tr><td><kbd>◀ ▶ ▲ ▼</kbd></td><td>Move around. In a full-screen video, ◀ and ▶ skip 10 seconds.</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Open or click. In a full-screen video, play or pause.</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Go back. On the home screen, open Settings. Hold it for a second, then let go, to go home.</td></tr>
+            <tr><td><kbd>Ctrl</kbd></td><td>Find the mouse: a ring shows where the pointer is.</td></tr>
+            <tr><td>Mouse</td><td>Point, click and scroll as usual. The pointer hides when you stop moving it.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>TV remote</h3>
+          <table class="keys">
+            <tr><td><kbd>◀ ▶ ▲ ▼</kbd></td><td>Move around. In a full-screen video, ◀ and ▶ skip 10 seconds.</td></tr>
+            <tr><td><kbd>OK</kbd></td><td>Open or click. In a full-screen video, play or pause.</td></tr>
+            <tr><td><kbd>Back</kbd></td><td>Go back. On the home screen, open Settings. Hold it for a second, then let go, to go home.</td></tr>
+            <tr><td><kbd>Home</kbd></td><td>Go home.*</td></tr>
+            <tr><td><kbd>▶❚❚</kbd> <kbd>◀◀</kbd> <kbd>▶▶</kbd></td><td>Play or pause, skip back or forward 10 seconds.*</td></tr>
+          </table>
+          <p class="fine">* Not every TV passes these on. You can do everything without them.</p>
+        </div>
       </div>
-      <p class="after-table">Some TVs don't pass on Home and the media buttons. You can do everything
-        without them.</p>
 
-      <h3 id="help">If something isn't working</h3>
+      <h3 id="help">Troubleshooting</h3>
       <details>
         <summary>The remote does nothing</summary>
         <ul>
-          <li>Check that HDMI-CEC is on in the TV's settings. It may be called Anynet+, Bravia Sync or SimpLink.</li>
-          <li>Check that the cable is in the Pi's HDMI port next to the power socket.</li>
+          <li>Turn on HDMI-CEC in the TV's settings. Each brand has its own name for it:
+            <ul>
+              <li>Samsung: <code>Anynet+</code></li>
+              <li>Sony: <code>Bravia Sync</code></li>
+              <li>LG: <code>SimpLink</code></li>
+            </ul>
+          </li>
+          <li>Check that the computer supports HDMI-CEC. Most PCs need a USB-CEC adapter.</li>
+          <li>If the computer has more than one HDMI port, try another one.</li>
           <li>Switch the TV to another input and back.</li>
-          <li>Still nothing? Plug in a USB keyboard (arrows, Enter for OK, Esc for Back) and choose
-            <em>Settings › TV remote › Reconnect to TV</em>. The same page shows which button you press.</li>
+          <li>Reconnect with a USB keyboard:
+            <ul>
+              <li>Press <code>Esc</code> on the home screen to open Settings.</li>
+              <li>Choose <code>TV remote</code>, then <code>Reconnect to TV</code>.</li>
+            </ul>
+          </li>
         </ul>
       </details>
       <details>
         <summary>It won't connect to Wi-Fi</summary>
         <ul>
-          <li>In <em>Settings › Internet</em>, check that the country is right, then choose <em>Scan again</em>.</li>
-          <li>Type the password again. <em>Show</em> on the on-screen keyboard lets you check it.</li>
-          <li>Or plug in a network cable. The box uses it automatically.</li>
+          <li>Open <code>Settings › Internet</code>:
+            <ul>
+              <li>Check that the country is right.</li>
+              <li>Choose <code>Scan again</code>.</li>
+              <li>Retype the password. <code>Show</code> lets you check it.</li>
+            </ul>
+          </li>
+          <li>Or plug in a network cable. It works right away.</li>
         </ul>
       </details>
       <details>
         <summary>Video stutters</summary>
         <ul>
-          <li>Use a network cable, or 5 GHz Wi-Fi.</li>
-          <li>Use the official power supply. A weak one slows the Pi down.</li>
-          <li>Check the temperature in <em>Settings › About</em>. Near 80 °C the Pi slows itself down and
-            needs better cooling.</li>
+          <li>Use a network cable or 5 GHz Wi-Fi.</li>
+          <li>Use the power supply made for your computer.</li>
+          <li>Check the temperature in <code>Settings › About</code>:
+            <ul>
+              <li>A hot computer slows down. Clear its vents or improve the cooling.</li>
+            </ul>
+          </li>
         </ul>
       </details>
       <details>
         <summary>There's no sound</summary>
         <ul>
           <li>Turn up the volume with the TV remote.</li>
-          <li>Choose <em>Settings › Sound › Play test sound</em>. If you hear it, the problem is the
-            website or its video player.</li>
+          <li>Play the test sound in <code>Settings › Sound</code>:
+            <ul>
+              <li>If you hear it, the problem is the website.</li>
+            </ul>
+          </li>
         </ul>
       </details>
       <details>
         <summary>I'm stuck on a website</summary>
         <ul>
-          <li>Hold Back for a second and let go to return to the home screen.</li>
-          <li>If the ring can't reach something, a USB mouse can.</li>
+          <li>Hold <code>Back</code> for a second, then let go, to go home.</li>
+          <li>Use a USB mouse for anything the remote can't reach.</li>
         </ul>
       </details>
     </div>
@@ -238,8 +266,10 @@
 
 <footer>
   <div class="wrap">
-    <img class="logo" src="logo.svg" alt="inglenook" width="123" height="26">
-    <span><a href="https://inglenook.tv">inglenook.tv</a> · MIT licensed · built on Raspberry Pi OS, Firefox, sway and uBlock Origin · <a href="https://github.com/inglenook-tv/inglenook">source</a></span>
+    <a class="logo" href="#"><img src="logo.svg" alt="Back to top" width="104" height="22"></a>
+    <nav aria-label="Footer">
+      <a href="https://github.com/inglenook-tv/inglenook/blob/main/LICENSE">MIT License</a>
+    </nav>
   </div>
 </footer>
 
