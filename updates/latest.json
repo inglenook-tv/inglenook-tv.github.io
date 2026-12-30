@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "name": "inglenook",
+  "version": "0.9.1",
+  "date": "2026-12-30",
+  "notes": "The TV remote's OK and Back buttons work on new boxes (restart the box after installing). Choose the Wi-Fi country on the TV.",
+  "bundle": "inglenook-0.9.1.tar.gz",
+  "sha256": "2945f889407a8222c463b212c8c97ede1df26f5b3a50f5217d6d65d7597b0ba8",
+  "size": 73664
+}
