@@ -13,11 +13,9 @@
   - Photos: drop files into img/ with the names shown in each placeholder
     (see img/README.md). A placeholder disappears once its file exists.
   - Source links point at github.com/inglenook-tv/inglenook (releases
-    under /releases). The "Set it up" steps are provisional until the image
-    exists.
-  - The "Set it up" section describes the planned flow (a ready-made image
-    for Raspberry Pi Imager). Today boxes are installed with
-    tools/deploy-box.sh over SSH.
+    under /releases).
+  - "Set it up" says the image isn't out yet and points to the README. When
+    the first image is released, drop that paragraph and the "will".
 -->
 </head>
 <body>
@@ -266,11 +264,12 @@
   <section id="setup">
     <div class="wrap">
       <h2>Set it up</h2>
-      <p class="intro">From an empty microSD card to watching takes about ten minutes. Everything
-        after the first step happens on the TV.</p>
+      <p class="intro"><b>The ready-made image isn't out yet.</b> Until it is, installing means
+        setting up Raspberry Pi OS yourself and copying inglenook over with SSH. The
+        <a href="https://github.com/inglenook-tv/inglenook#install-today">README has the steps</a>.</p>
+      <p class="intro">With the image it will go like this, and everything after the first step
+        happens on the TV:</p>
 
-      <!-- TODO: finalise once the image build and release hosting are decided.
-           Today: Raspberry Pi OS Lite + cloud-init, then tools/deploy-box.sh. -->
       <ol class="steps">
         <li>
           <h3>Write the card</h3>
@@ -288,7 +287,7 @@
         </li>
         <li>
           <h3>Join your network</h3>
-          <p>With no network, inglenook opens on the Wi-Fi page. Pick your network and type the password
+          <p>With no network, inglenook opens on the Wi-Fi page. Choose your country, pick your network and type the password
             on the on-screen keyboard with the remote. A network cable works too, and it is used
             automatically.</p>
         </li>
